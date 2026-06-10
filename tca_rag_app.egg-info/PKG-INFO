@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: tca-rag-app
+Version: 0.1.0
+Summary: Conversational Transaction Cost Analysis (TCA) reporting over KDB+ — a hybrid text-to-q RAG prototype.
+Requires-Python: >=3.10
+Requires-Dist: anthropic>=0.40.0
+Requires-Dist: chromadb>=0.5.0
+Requires-Dist: sentence-transformers>=3.0.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: pykx>=2.4.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: streamlit>=1.36.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"

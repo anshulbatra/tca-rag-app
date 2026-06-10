@@ -1,0 +1,33 @@
+[project]
+name = "tca-rag-app"
+version = "0.1.0"
+description = "Conversational Transaction Cost Analysis (TCA) reporting over KDB+ — a hybrid text-to-q RAG prototype."
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40.0",        # Claude SDK (generation + tool calling)
+    "chromadb>=0.5.0",          # vector store for metric/schema knowledge
+    "sentence-transformers>=3.0.0",  # local embeddings (no API key)
+    "pandas>=2.0.0",            # aggregation + pivots in SIMULATION_MODE
+    "pykx>=2.4.0",              # KX official KDB+/q interface (optional at runtime)
+    "python-dotenv>=1.0.0",     # load .env
+    "streamlit>=1.36.0",        # chat web UI
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+# SIMULATION_MODE / EMAIL_MOCK are forced in tests/conftest.py so the suite
+# runs fully offline against synthetic data.
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agent", "rag", "utils", "data"]
+py-modules = ["app"]
